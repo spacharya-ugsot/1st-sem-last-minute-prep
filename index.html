@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Essentials exam prep</title>
+<meta name="claude:search" content="An interactive revision site for a Web Essentials exam covering computer fundamentals, Linux commands, Git and GitHub, HTML tags and attributes, CSS properties and values, and Tailwind utility classes. Students search, tick off what they know, drill flashcards and try labs for chmod numbers, the box model, grid lines, Tailwind breakpoints and CSS specificity. Laid out as a metro-style route map on white with red, amber, blue and green lines. Also a cheatsheet, study guide or flashcard deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0b0b0f,#eef1f4);--mute:light-dark(#4f5661,#a7afbc);--rule:light-dark(#e2e4e8,#2a313b);--soft:light-dark(#f4f5f7,#171c24);--code:light-dark(#eceef2,#1f2630);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--focus:light-dark(#0a5cff,#7fa6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+@media(min-width:900px){html{scroll-padding-top:76px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+code{font:600 .87em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.08em .35em;border-radius:5px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+pre{background:var(--soft);border:1px solid var(--rule);padding:16px;border-radius:12px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 14px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:10px 0 8px;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:800;margin:0 0 10px;line-height:1.25}
+h4{font-size:16px;margin:18px 0 6px}
+
+.hero{border-bottom:1px solid var(--rule)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center}
+@media(min-width:1000px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.lede{font-size:17px;max-width:58ch;margin:0 0 22px}
+.stat{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.stat .big{font-weight:800;font-size:52px;line-height:1}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--rule)}
+.bar i{display:block;height:100%;width:0;background:var(--c,var(--ink));border-radius:99px;transition:width .3s}
+.hero .bar{max-width:440px;margin-bottom:22px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);color:var(--ink);background:transparent;font:700 16px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.map{width:100%;min-height:220px}
+.map svg{display:block;overflow:visible}
+.st{cursor:pointer;text-decoration:none}
+.st .ring{fill:var(--bg);stroke:var(--rule);stroke-width:6}
+.st .arc{fill:none;stroke-width:6;stroke-linecap:round}
+.st .dot{fill:var(--ink)}
+.st .nm{fill:var(--ink);font:800 15px Figtree,system-ui,sans-serif;text-anchor:middle}
+.st .pg{fill:var(--mute);font:600 13px Figtree,system-ui,sans-serif;text-anchor:middle}
+.st:hover .dot,.st.on .dot{fill:var(--c)}
+.st.on .nm{text-decoration:underline;text-decoration-thickness:2px}
+
+.navbar{background:var(--bg);border-bottom:1px solid var(--rule);z-index:5;padding:8px max(5vw,16px)}
+.navbar .in{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+@media(min-width:900px){.navbar{position:sticky;top:0}}
+#nav{display:flex;gap:2px;flex:1 1 520px}
+#nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:99px;text-decoration:none;font-weight:700;font-size:15px}
+#nav a:hover{background:var(--soft)}
+#nav a.on{background:var(--ink);color:var(--bg)}
+#q{flex:1 1 240px;font:16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--rule);background:var(--soft);color:var(--ink)}
+#q:focus{border-color:var(--ink);outline:none}
+
+.topic{margin:0 auto 64px;max-width:1240px}
+.th{border-top:10px solid var(--c);padding-top:16px;margin-bottom:26px}
+.th p{max-width:70ch;margin:0 0 14px;font-size:17px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px}
+.chip::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.tp{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.tp .bar{flex:1 1 180px;max-width:340px}
+.tc{font-weight:600;font-size:15px}
+.grps{columns:2 500px;column-gap:56px}
+.grp{break-inside:avoid;margin-bottom:34px}
+.notes{padding-left:20px;margin:0 0 12px}
+.notes li{margin-bottom:4px}
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:26px minmax(0,2fr) minmax(0,3fr);gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:start}
+.row .term{font-weight:700}
+.row.ok .term,.row.ok .def,tr.ok td:not(:last-child){opacity:.5}
+@media(max-width:560px){.row{grid-template-columns:26px minmax(0,1fr)}.row .def{grid-column:2}}
+input.tk{width:22px;height:22px;margin:1px 0 0;accent-color:var(--c,var(--ink));cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:14px;border-top:2px solid var(--ink)}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:700}
+.codebox{position:relative}
+.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:700 13px Figtree,sans-serif;cursor:pointer}
+.empty{font-size:18px;max-width:1240px;margin:0 auto}
+
+.prac{max-width:780px;margin:0 auto}
+.pc{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:22px}
+.pc label{display:inline-flex;align-items:center;gap:8px;font-weight:600;min-height:44px}
+.pc input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+select{font:16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--rule);background:var(--soft);color:var(--ink)}
+.card{border:2px solid var(--ink);border-radius:20px;padding:clamp(20px,4vw,36px);box-shadow:10px 10px 0 var(--c,var(--ink));min-height:320px;display:flex;flex-direction:column;gap:18px;background:var(--bg)}
+.card .meta{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;color:var(--mute);font-weight:600;font-size:15px}
+.card .meta .chip{color:var(--ink)}
+.card .n{margin-left:auto}
+.card .q{font-size:clamp(22px,3.4vw,32px);font-weight:800;line-height:1.2}
+.card .sub{font-size:17px;color:var(--mute);margin-top:10px;font-weight:700}
+.card .a{font-size:19px;border-top:2px dashed var(--rule);padding-top:16px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.hint{color:var(--mute);font-size:15px;margin-top:22px}
+
+.labs{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:28px}
+.labs>p{grid-column:1/-1;margin:0;font-size:17px;max-width:70ch}
+.lab{border:2px solid var(--ink);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.lab>p{margin:0 0 14px}
+.f{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.f label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;flex:1 1 110px}
+.lab input:not([type=checkbox]):not([type=range]){font:16px ui-monospace,SFMono-Regular,Menlo,monospace;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--rule);background:var(--soft);color:var(--ink);width:100%}
+.lab input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
+.big2{font-weight:800;font-size:44px;line-height:1}
+.out{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.perm{display:grid;grid-template-columns:auto repeat(3,64px);gap:6px 8px;align-items:center;margin-bottom:16px;justify-content:start}
+.perm b{font-size:14px;text-align:center}
+.perm span{font-weight:700}
+.perm input{width:28px;height:28px;justify-self:center;accent-color:var(--red);cursor:pointer}
+.kv{display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 12px}
+.kv div span{display:block;font-size:14px;font-weight:700;color:var(--mute)}
+.kv div strong{font-size:30px;font-weight:800}
+.bm{border:2px dashed var(--mute);padding:22px;position:relative;margin-top:8px}
+.bm .bb{border:10px solid var(--ink);position:relative}
+.bm .bp{background:color-mix(in srgb,var(--green) 22%,transparent);padding:24px 18px;position:relative}
+.bm .bc{background:var(--green);color:#fff;padding:14px;text-align:center;font-weight:800}
+.bm i{position:absolute;top:2px;left:8px;font:600 12.5px Figtree,sans-serif;font-style:normal}
+.bm .bb>i{top:-26px;left:-2px;background:var(--bg);padding:0 4px;display:none}
+.bm .bp>i{top:3px;left:6px}
+.gv{position:relative;padding:26px 12px 0 30px;margin-bottom:12px}
+.lx{position:absolute;left:30px;right:12px;top:0;height:22px}
+.lx span,.ly span{position:absolute;font:700 13px ui-monospace,Menlo,monospace;color:var(--red)}
+.lx span{transform:translateX(-50%)}
+.ly{position:absolute;left:4px;top:26px}
+.ly span{transform:translateY(-50%)}
+.gg{display:grid;border:2px solid var(--ink)}
+.gc{border:1px solid var(--rule)}
+.gc.imp{border:1px dashed var(--mute);background:var(--soft)}
+.gi{background:var(--green);color:#fff;margin:5px;border-radius:8px;display:grid;place-items:center;font:800 15px ui-monospace,Menlo,monospace;z-index:1}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.pill{display:inline-block;padding:4px 11px;border-radius:99px;border:2px solid var(--rule);font:600 14px ui-monospace,Menlo,monospace}
+.pill.win{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.lose{text-decoration:line-through;color:var(--mute)}
+.pill.off{opacity:.45;border-style:dashed}
+.res{margin:0 0 8px;padding-left:20px}
+.small{font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--rule)}
+footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer p{margin:0;max-width:70ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover{transform:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+  <div class="in">
+    <div>
+      <h1>Web Essentials exam prep</h1>
+      <p class="lede">Every command, tag, attribute, CSS property and Tailwind class from the last-minute cheatsheet, laid out as a route. Tick what you know, drill the rest with flashcards, and try the labs to check the tricky bits.</p>
+      <div class="stat"><span id="pct" class="big">0%</span><span id="cnt">items revised</span></div>
+      <div class="bar"><i id="pbar"></i></div>
+      <div class="cta"><a class="btn pri" href="#practice">Start flashcards</a><a class="btn" href="#labs">Open the labs</a><a class="btn" href="#traps">Exam traps</a></div>
+    </div>
+    <div id="map" class="map" aria-label="Topic route map with your progress"></div>
+  </div>
+</header>
+<div class="navbar">
+  <div class="in">
+    <nav id="nav" class="scroll" aria-label="Sections">
+      <a href="#all">All topics</a><a href="#fundamentals">Fundamentals</a><a href="#linux">Linux</a><a href="#git">Git</a><a href="#html">HTML</a><a href="#css">CSS</a><a href="#layout">Layout</a><a href="#tailwind">Tailwind</a><a href="#traps">Traps</a><a href="#practice">Flashcards</a><a href="#labs">Labs</a>
+    </nav>
+    <input id="q" type="search" placeholder="Search a command, tag or property" aria-label="Search">
+  </div>
+</div>
+<main id="main" class="band"><p class="empty">Loading the topics…</p></main>
+<footer class="band">
+  <div class="in">
+    <p class="small">Built from the Web Essentials last-minute cheatsheet. Your ticks are saved in this browser only.</p>
+    <button id="reset" class="btn" type="button">Reset my ticks</button>
+  </div>
+</footer>
+<script>
+{
+const L={red:'var(--red)',amber:'var(--amber)',blue:'var(--blue)',green:'var(--green)',ink:'var(--ink)'};
+const LN={red:'Systems line',amber:'Git line',blue:'Markup line',green:'Style line',ink:'Last stop'};
+
+const T=[
+{id:'fundamentals',name:'Computer fundamentals',short:'Fundamentals',line:'red',intro:'The paper tests three ideas here: how programs talk to the kernel, why dev and production must match, and how Linux shows disks.',g:[
+ {h:'Kernel, user space and system calls',r:[
+  ['Kernel','The core of the OS. Controls hardware, memory, files and processes.'],
+  ['User space','Where normal programs run. They cannot touch hardware directly.'],
+  ['System call','The only doorway from user space into the kernel: how a program opens a file, reads/writes, or starts a process, e.g. `open`, `read`, `write`, `fork`, `exec`.'],
+  ['Not a system call','A library function on its own, an interrupt from hardware, a shell alias.']]},
+ {h:'Development vs production',r:[
+  ['“Works on my machine” bugs','Come from differences: runtime version (Node 20 vs 18), database (SQLite vs PostgreSQL), OS, env variables.'],
+  ['The fix','Make dev match prod: same Node version (`.nvmrc`, `engines` in package.json), same database engine, config via environment variables, and test on a staging server (or Docker) before deploying.'],
+  ['Local environment','Your laptop: fast to change, safe to break, debugger available. Used for coding and debugging.'],
+  ['Staging / testing environment','A copy of production for checks.'],
+  ['Production environment','Real users.']]},
+ {h:'Disks and the Linux file system',n:['Linux has **one directory tree** starting at root `/`. There are no drive letters like `C:` or `D:`.','Extra disks and USB drives are **mounted** onto a folder (a mount point), e.g. `/data`, `/mnt/usb`, `/media/user/pendrive`.'],r:[
+  ['`lsblk`','List disks'],['`df -h`','Space per mounted disk'],['`mount`','Attach a disk'],['`/etc/fstab`','Where permanent mounts live'],
+  ['`/`','Root of everything'],['`/home/<user>`','Users’ personal files (`~`)'],['`/etc`','System config, e.g. `/etc/passwd`, `/etc/group`'],['`/bin`, `/usr/bin`','Commands'],['`/tmp`','Temporary files'],['`/mnt`, `/media`','Mount points for extra disks']]},
+ {h:'Shell and terminal',r:[
+  ['Shell (e.g. bash)','A command interpreter: reads what you type and asks the kernel to run it. User → shell → kernel → hardware.'],
+  ['Terminal','The window that runs the shell. Used to install tools, run servers, read error logs, work on remote servers over SSH, and **automate** repeated work with shell scripts.'],
+  ['Best long-term team productivity practice','Automate repetitive tasks with scripts (plus aliases and shared, standard setups) rather than doing them by hand.']]},
+ {h:'Operating systems and kernels',r:[
+  ['Linux','A **kernel**. Ubuntu, Fedora and Debian are distributions built on it.'],
+  ['macOS','UNIX-based, but uses its own **XNU** kernel (Darwin), not the Linux kernel.'],
+  ['“UNIX-like”','Similar design and commands (POSIX), not the same kernel.'],
+  ['OS for a backend that should match production','Develop and deploy on **Linux** (e.g. Ubuntu Server): most production servers run it.'],
+  ['Security + new hardware without downtime','Keep the **kernel mode / user mode** separation, and use **loadable kernel modules** so drivers can be added while the system runs (`modprobe` / `insmod`).']]},
+ {h:'Layers of a web system',t:{h:['Layer','Examples'],r:[
+  ['Presentation (frontend)','HTML, CSS, JavaScript in the browser'],
+  ['Application (backend / business logic)','Node.js, Express, Django'],
+  ['Data (database)','PostgreSQL, MySQL, MongoDB'],
+  ['Infrastructure (OS, server, network)','Linux, web server, cloud, DNS']]}},
+ {h:'SDLC (Software Development Life Cycle)',r:[
+  ['SDLC phases in order','**Requirements → Design → Development (coding) → Testing → Deployment → Maintenance**. Testing comes right before deployment.']],t:{h:['Model','Best when'],r:[
+  ['Waterfall','Requirements fixed and clear; each phase finishes before the next starts'],
+  ['Agile (Scrum)','Requirements change often; short iterations (sprints) with frequent customer feedback'],
+  ['V-Model','Testing planned alongside each phase; strict quality needs'],
+  ['Spiral','Large, high-risk projects']]}},
+ {h:'Packages and repositories (Linux)',r:[
+  ['Package','The program’s files (executables, libraries, configs) **+ metadata**: name, version, description, maintainer, and **dependencies**.'],
+  ['Repository','A trusted online store of packages. Solves four problems: finding/distributing software in one place, **resolving dependencies** automatically, **security** (packages are signed and verified), **updates** for everything with one command.'],
+  ['`sudo apt update`','Refresh the package list'],
+  ['`sudo apt install <pkg>`','Install a package'],
+  ['`sudo apt upgrade`','Install updates'],
+  ['`sudo apt remove <pkg>`','Remove a package'],
+  ['`dnf`','Package manager on Fedora/RHEL'],
+  ['`dpkg -i`, `rpm -i`','Low-level tools: install only that one `.deb` / `.rpm` file. They do **not** download missing dependencies.'],
+  ['`apt`, `dnf` with repositories','Package managers: find and install the dependencies automatically.']]},
+ {h:'RAM vs storage',t:{h:['Compare','RAM (memory)','Storage (SSD / HDD)'],r:[
+  ['Holds','Programs and data **in use right now**','Files, OS, installed apps'],
+  ['When power is off','**Erased** (volatile)','**Kept** (non-volatile)'],
+  ['Speed','Very fast','Slower']]},r:[
+  ['Why a saved file survives shutdown','It is on **storage**, not in RAM.'],
+  ['Swap file / page file','When RAM fills up, the OS moves less-used memory pages to disk (virtual memory).'],
+  ['Thrashing','Constant swapping: the computer is slow and the disk light stays on even when nothing is being saved. Fix: close apps or add RAM.']]},
+ {h:'Choosing a Linux distribution',r:[
+  ['LTS (Long-Term Support)','Security updates for years without major upgrades: Ubuntu LTS (5 years standard), Debian stable, RHEL / Rocky / AlmaLinux. Best for labs and servers that must stay stable.'],
+  ['Rolling and short-cycle releases','Arch (rolling), Fedora, Ubuntu non-LTS: new versions often, frequent upgrades needed.']]}
+]},
+{id:'linux',name:'Linux',short:'Linux',line:'red',intro:'Know the file commands cold, read an `ls -l` line at sight, and convert permissions to numbers both ways.',g:[
+ {h:'Who am I, and which groups?',r:[
+  ['`whoami`','Username of the current shell session'],
+  ['`id`','UID, GID and all groups of the current user'],
+  ['`groups` / `groups ravi`','Groups of the current user / of ravi'],
+  ['`getent group analytics`','Reads the system group database: does the group exist, and who its members are'],
+  ['`cat /etc/group`','The group file itself (`name:x:GID:member1,member2`)']]},
+ {h:'Managing users and groups (need sudo)',r:[
+  ['`sudo groupadd analytics`','Creates a group'],
+  ['`sudo useradd -m asha`','Creates a user with a home directory'],
+  ['`sudo usermod -aG analytics ravi`','**Adds** ravi to analytics and keeps his other groups. `-a` = append, `-G` = supplementary groups.'],
+  ['`usermod -G analytics ravi` (no `-a`)','**Replaces** all his supplementary groups. Classic trap.'],
+  ['New group not showing in `groups`','An already logged-in user must log out and back in (or run `newgrp analytics`). The change is still saved; `getent group` proves it.'],
+  ['`sudo userdel employeeX`','Removes the account but **keeps** its home folder and mail'],
+  ['`sudo userdel -r employeeX`','Removes the account, home folder and mail'],
+  ['`id faculty1`','Shows faculty1’s UID, GID and groups']]},
+ {h:'Files and folders',r:[
+  ['`mkdir -p a/b/c`','Make nested folders in one go'],
+  ['`touch notes.txt`','Create an empty file'],
+  ['`echo "text" > file`','Write a line, **overwriting** the file'],
+  ['`echo "text" >> file`','**Append** a line to the end'],
+  ['`cat file`','Show a file’s contents'],
+  ['`cp src dest`','Copy a file'],
+  ['`cp -r src dest`','Copy a folder and everything inside'],
+  ['`mv old new` / `mv file folder/`','Move or rename'],
+  ['`rm file`','Delete a file'],
+  ['`rmdir folder`','Delete an **empty** folder only (fails if anything is inside)'],
+  ['`rm -r folder`','Delete a folder and its contents (`-f` forces, no prompts)'],
+  ['`tree folder` / `ls -R folder`','Show the whole tree'],
+  ['`pwd`','Where am I'],
+  ['`cd folder`, `cd ..`, `cd ~`','Move into a folder / up one level / home'],
+  ['`mv` onto an existing file name','**Overwrites it silently**: the target’s old content is gone and the source name disappears.'],
+  ['`mv -i`','Asks before overwriting'],
+  ['`cp` vs `mv`','`cp` keeps the original; `mv` does not.'],
+  ['`mv archive/closedCases archive/previousCases`','`mv` renames folders too'],
+  ['`mv tickets/a.txt tickets/b.txt resolved/`','Moves several files at once (relative paths work from wherever you are)']]},
+ {h:'ls options',r:[
+  ['`-l`','Long list: permissions, links, owner, group, size, date'],
+  ['`-a`','Show hidden files (names starting with `.`, e.g. `.bashrc`)'],
+  ['`-h`','Human-readable sizes (`4.0K`, `1.2M`), used with `-l`'],
+  ['`-R`','Recursive, lists sub-folders too'],
+  ['`ls -lah`','Hidden files + long list + readable sizes'],
+  ['`ls -ld project_workspace`','The folder itself (`-d` stops `ls` listing its contents)'],
+  ['`ls -lR`','Long list of every level']]},
+ {h:'Reading an ls -l line',p:'-rwxr-x--- 1 owner group 512 Dec 10 file.sh\n│└┬┘└┬┘└┬┘   └─┬─┘ └─┬─┘ └┬┘\n│ u  g  o    owner group size\n└ type: - file, d directory, l link',r:[
+  ['First character `-`','Regular file'],
+  ['First character `d`','Directory'],
+  ['First character `l`','Symbolic link'],
+  ['The 3 sets of 3','**User (owner)**, **group**, **others**. Each set is `r` read, `w` write, `x` execute, `-` none.'],
+  ['Order Linux checks in','Are you the owner? Use the u set. Else in the group? Use the g set. Else use the o set.'],
+  ['`drwxr-xr-x`','A directory with 755 permissions']]},
+ {h:'Permission numbers',n:['r = 4, w = 2, x = 1. Add them per set, in the order owner, group, others.'],r:[
+  ['`7`','`rwx`'],['`6`','`rw-`'],['`5`','`r-x`'],['`4`','`r--`'],['`0`','`---`'],
+  ['`644`','`rw-r--r--`: normal shared file'],
+  ['`640`','`rw-r-----`: owner edits, group reads, others nothing'],
+  ['`600`','`rw-------`: private file'],
+  ['`755`','`rwxr-xr-x`: scripts and folders everyone can run/enter'],
+  ['`750`','`rwxr-x---`: script for owner + group only'],
+  ['`740`','`rwxr-----`: owner full, group read only, others nothing'],
+  ['`700`','`rwx------`: private script']]},
+ {h:'Changing permissions and ownership',r:[
+  ['`chmod 640 report.txt`','Set permissions numerically'],
+  ['`chmod u+x script.sh`','Add execute for the owner'],
+  ['`chmod g-w file`','Remove write from the group'],
+  ['`chmod o= file`','Remove everything for others'],
+  ['`chmod u=rwx,g=r,o= file`','Set each set exactly (= 740)'],
+  ['`sudo chown demo file`','Change owner only'],
+  ['`sudo chown demo:auditors file`','Change owner **and** group in one command (permissions are unchanged)'],
+  ['`sudo chgrp auditors file`','Change group only'],
+  ['`sudo chown -R devuser:dev_team project_workspace`','Owner and group on the folder **and everything inside it**. `-R` = recursive.'],
+  ['`sudo chgrp -R dev_team folder`','Only the group, recursively'],
+  ['`chmod -R`','Permissions, recursively'],
+  ['`chown` on a folder without `-R`','Changes only the folder itself'],
+  ['Check the result','`ls -l`']]},
+ {h:'Paths, wildcards and special names',r:[
+  ['`/`','Root (a path starting with `/` is **absolute**)'],
+  ['`~`','Your home folder'],
+  ['`.`','Current folder'],
+  ['`..`','Parent folder (one level up)'],
+  ['`cd ../../docs` from `/home/asha/projects/web`','Goes up twice to `/home/asha`, then into docs: `pwd` prints `/home/asha/docs`'],
+  ['`*`','Matches anything: `mv files/*.html files/pages/`, `mv files/*.png files/*.jpg files/images/`'],
+  ['`touch "order list.txt"` or `touch order\\ list.txt`','One file whose name has a space'],
+  ['`touch order list.txt` (no quotes)','Creates **two** files'],
+  ['`.env`','Hidden, because the name starts with `.`. See it with `ls -a`.']]},
+ {h:'Editing files and default permissions',r:[
+  ['`nano file`','Editor: save Ctrl+O, exit Ctrl+X'],
+  ['`vim file`','`i` to type, `Esc` then `:wq` to save and quit'],
+  ['`sed -i \'s/PORT=8080/PORT=5000/\' config/settings.conf`','Replace text in a file in place, with one command'],
+  ['`umask`','Default permissions of new files = base value **minus** the umask. Base is 666 for files, 777 for folders.'],
+  ['`umask 022` (usual)','New files get **644** (`rw-r--r--`), new folders **755**']]}
+]},
+{id:'git',name:'Git and GitHub',short:'Git',line:'amber',intro:'Git is the version control tool on your laptop; GitHub is a website that hosts copies of Git repositories. Git works fully offline.',g:[
+ {h:'Centralized vs distributed version control',t:{h:['Compare','Centralized (SVN)','Distributed (Git)'],r:[
+  ['Where history lives','Only on the central server','Every clone has the full history'],
+  ['Commit without network','No','Yes, commit locally, push later'],
+  ['Server lost','History can be lost','Any clone can restore it'],
+  ['Server unreachable','Work stops','Keep committing, branching, viewing log; only push/pull wait']]}},
+ {h:'Core commands, in workflow order',r:[
+  ['`git init`','Turn the current folder into a repository'],
+  ['`git status`','Show changed, staged and untracked files'],
+  ['`git add file` / `git add .`','Stage files for the next commit'],
+  ['`git commit -m "Message"`','Save a snapshot with a message'],
+  ['`git log --oneline --graph --all`','Compact history of all branches'],
+  ['`git branch`','List branches (`*` = current)'],
+  ['`git branch -m main`','Rename the current branch (e.g. master → main); `-M` forces'],
+  ['`git branch name`','Create a branch (does **not** switch)'],
+  ['`git checkout name`','Switch to a branch'],
+  ['`git checkout -b name`','Create **and** switch in one step'],
+  ['`git switch name` / `git switch -c name`','Newer (Git 2.23+) way to switch / create-and-switch'],
+  ['`git merge name`','Merge name into the **current** branch'],
+  ['`git merge name -m "Message"`','Merge with your own merge-commit message'],
+  ['`git remote add origin <url-or-path>`','Connect a remote named origin (a path like `../repo.git` works too)'],
+  ['`git remote -v`','List remotes'],
+  ['`git push -u origin main`','Upload a branch and set it to track `origin/main`'],
+  ['`git branch -vv`','Show which remote branch each local branch tracks'],
+  ['`git pull` / `git clone <url>`','Get remote changes / copy a whole repository'],
+  ['`-u` (`--set-upstream`)','Needed once per branch; after that plain `git push` / `git pull` work'],
+  ['“Working tree clean”','`git status` says nothing is uncommitted']]},
+ {h:'Setup and identity',r:[
+  ['`git config --global user.name "Your Name"`','Sets the name every commit records'],
+  ['`git config --global user.email "you@example.com"`','Sets the email every commit records'],
+  ['`git config --global --list`','Check your settings'],
+  ['`git init -b main`','Start a repo with `main` as the first branch (Git 2.28+). Older Git: `git init` then `git branch -M main`.']]},
+ {h:'Commits, staging, local vs remote',r:[
+  ['What a commit is','A **snapshot** of the whole project at that moment (plus author, date, message and a link to its parent commit), not a list of changed lines. Unchanged files point to the copy Git already has.'],
+  ['A good commit','One logical change (e.g. one bug fix) with a clear message.'],
+  ['`git commit` and GitHub','Saves **only on your laptop**. GitHub shows nothing new until you `git push`.'],
+  ['Staging gotcha','`git commit` only saves what is **staged**. Edits made after `git add` are not included until you `git add` again.'],
+  ['`git commit -am "msg"`','Stage all already-tracked, modified files and commit in one step']]},
+ {h:'Merging and conflicts',r:[
+  ['Where to run `git merge`','From the branch that should **receive** the changes: switch to main, then merge the feature.'],
+  ['Fast-forward merge','Main has no new commits since the branch was made. Git just moves the main pointer forward. **No merge commit**; history stays a straight line.'],
+  ['Three-way merge','Both branches have new commits (main has “diverged”). Git creates a new **merge commit with two parents**.'],
+  ['Merge conflict','Both branches changed the **same lines of the same file**. Git pauses and marks the file.'],
+  ['`<<<<<<< HEAD` side','The version from the branch you are on (current)'],
+  ['`>>>>>>> other-branch` side','The version from the branch being merged in'],
+  ['Resolving a conflict','1. Choose what to keep (one side, the other, or both). 2. Delete all three marker lines. 3. `git add file`. 4. `git commit` to finish.'],
+  ['`git merge --abort`','Cancel the merge instead']]},
+ {h:'Remotes: fetch, pull, publish',p:'git remote add origin https://github.com/<user>/<repo>.git\ngit branch -M main\ngit push -u origin main',n:['The three lines above publish an existing local repo to a new, empty GitHub repo; history is kept.'],t:{h:['Compare','git fetch','git pull'],r:[
+  ['Downloads new commits','Yes','Yes'],
+  ['Changes your current branch','**No**','Yes (fetch + merge)'],
+  ['Use when','You want to look first: `git fetch` then `git log origin/main`','You are ready to bring changes in']]}},
+ {h:'Forks and pull requests',p:'git remote add upstream https://github.com/<owner>/<repo>.git\ngit fetch upstream\ngit merge upstream/main',r:[
+  ['Fork','Your own copy of someone else’s repository on GitHub. It does **not** update itself when the original changes.'],
+  ['Catching a fork up','Click **Sync fork** on GitHub, or add the original as `upstream`, fetch and merge (commands above).'],
+  ['Pushing a feature branch','Puts it on GitHub, but **main does not change**.'],
+  ['Pull Request (PR)','Feature → main: teammates review and approve, then the PR is merged.'],
+  ['Branch protection rules','Force every change to main through a reviewed PR.'],
+  ['Contributing without write access','Fork → `git clone` your fork → create a branch → commit the fix → `git push` to your fork → open a Pull Request to the original repo.']]},
+ {h:'Rebase vs merge',r:[
+  ['`git rebase main` (run on feature)','Replays the feature commits **on top of** the latest main: straight-line history, no merge commit.'],
+  ['Rebased commits and SHA IDs','Each replayed commit gets a **new parent**, and a SHA is calculated from content, parent and metadata, so rebased commits get **new SHA IDs**.'],
+  ['Rule for rebasing','Never rebase commits others already pulled.'],
+  ['`git merge` (vs rebase)','Keeps the original commits and adds a merge commit.']]},
+ {h:'GitHub collaboration features',t:{h:['Feature','Use for'],r:[
+  ['Issues','Reporting bugs, proposing features, discussing them'],
+  ['Pull Requests','Reviewing code and discussing it before merging'],
+  ['Projects (boards)','Tracking tasks: To do / In progress / Done'],
+  ['Discussions','Open Q&A and ideas'],
+  ['Actions','Automated tests and deploys (CI/CD)']]}}
+]},
+{id:'html',name:'HTML',short:'HTML',line:'blue',intro:'HTML gives structure; CSS gives looks. If CSS fails to load, the HTML still shows, in the browser’s default styles.',g:[
+ {h:'Page skeleton',r:[
+  ['`<!DOCTYPE html>`','First line of the file: tells the browser this is an HTML5 page'],
+  ['`<html lang="en">`','The root element; `lang` gives the page language'],
+  ['`<body>`','Everything visible on the page goes here'],
+  ['`<head>`','Information **about** the page: `<title>`, `<meta>`, `<link>`, `<style>`, `<script>`'],
+  ['`<title>`','Browser tab text. Belongs only in `<head>`; in `<body>` it is invalid (browsers usually still use it for the tab, but never rely on that).'],
+  ['`<link rel="stylesheet" href="...">`','Loads an external CSS file. If the download fails, inline `style=""` and default styles (e.g. `<b>` bold, `<h1>` big) still apply.'],
+  ['Viewport meta tag','`<meta name="viewport" content="width=device-width, initial-scale=1.0">`. Without it phones pretend to be about 980px wide and shrink the page, so small-screen media queries never fire.']]},
+ {h:'Tags used in the paper',t:{h:['Tag','Use','Block or inline'],r:[
+  ['`h1`–`h6`','Headings, h1 the biggest','Block'],
+  ['`p`','Paragraph','Block'],
+  ['`div`','Generic container','Block'],
+  ['`span`','Generic inline container','Inline'],
+  ['`b` / `strong`','Bold text (strong = important)','Inline'],
+  ['`a href="#"`','Link','Inline'],
+  ['`ul` / `ol` / `li`','Bulleted / numbered list and its items','Block'],
+  ['`button`','Clickable button','Inline-block'],
+  ['`section`','A themed section of the page','Block'],
+  ['`nav`','Navigation links','Block'],
+  ['`main`','Main content of the page','Block'],
+  ['`aside`','Side content (sidebar, cart)','Block'],
+  ['`footer`','Bottom of the page or section','Block'],
+  ['`figure` / `figcaption`','Image or media + its caption','Block']]},r:[
+  ['Semantic HTML','Tags that say what the content **is**: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`. Look like `<div>` but help screen readers (accessibility), search engines (SEO) and developers.'],
+  ['Style one word without breaking the line','Wrap it in `<span>` (inline). A `<div>` or `<p>` would start a new line.']]},
+ {h:'Attributes and links',r:[
+  ['`class`','Many elements can share it; `.name` in CSS'],
+  ['`id`','Unique per page; `#name` in CSS'],
+  ['`style`','Inline CSS'],
+  ['`href`, `src`, `rel`, `lang`','Link target, source file, relationship, page language'],
+  ['`target="_blank"`','Opens the link in a **new tab** (add `rel="noopener noreferrer"`)'],
+  ['`target` values','`_self` (default, same tab), `_blank`, `_parent`, `_top`'],
+  ['`href` paths','Relative to the HTML file and must match the real folder and file name exactly: `assets/main.css` needs `href="assets/main.css"`. A wrong path fails silently: the page shows unstyled.'],
+  ['`../`','Goes up one folder in a path']]},
+ {h:'Tables',p:'<table>\n  <thead>\n    <tr><th rowspan="2">Day</th><th colspan="2">Morning</th><th>Afternoon</th></tr>\n    <tr><th>9–10</th><th>10–11</th><th>2–4</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Mon</td><td colspan="2">Maths (2 hours)</td><td rowspan="2">Lab</td></tr>\n    <tr><td>Tue</td><td>English</td><td>Science</td></tr>\n  </tbody>\n</table>',n:['Example timetable: every row adds up to 4 columns. The second header row and the Tue row have one cell fewer because a `rowspan` above already fills that column.'],r:[
+  ['`tr`','Table row'],
+  ['`th`','Header cell (bold and centred by default)'],
+  ['`td`','Data cell'],
+  ['`thead`, `tbody`, `tfoot`','Optional row groups'],
+  ['`colspan="n"`','Merges cells **sideways** across n columns'],
+  ['`rowspan="n"`','Merges **downwards** across n rows'],
+  ['Spanning cells','Leave out the cells a span covers. Every row should add up to the same number of columns (count each colspan as its number).'],
+  ['Header with `rowspan="2"`','Also fills that column in the next row, so that row has one cell fewer.'],
+  ['`border-collapse: collapse;`','On `table`: merges double borders into single lines'],
+  ['Table borders in CSS','Put them on `th, td`, e.g. `td, th { border: 2px solid black; padding: 6px; }`. The old HTML `border` attribute is not CSS.']]},
+ {h:'Forms',p:'<form action="/join" method="post">\n  <label>Member name <input type="text" name="member" required></label>\n  <label>Phone <input type="tel" name="phone" pattern="[0-9]{10}"></label>\n  <fieldset>\n    <legend>Plan</legend>\n    <label><input type="radio" name="plan" value="monthly" required> Monthly</label>\n    <label><input type="radio" name="plan" value="yearly"> Yearly</label>\n  </fieldset>\n  <label><input type="checkbox" name="rules" required> I accept the rules</label>\n  <button type="submit">Join</button>\n  <button type="reset">Clear</button>\n</form>',n:['Example library sign-up form. Phone is optional, so an empty phone still submits even with a `pattern`.'],r:[
+  ['`<input>` inside its `<label>`','Linked automatically: clicking the text focuses the field, no `id`/`for` needed'],
+  ['`<label for="x">` + `<input id="x">`','The other way to link a label'],
+  ['`name`','The key the value is sent under'],
+  ['`value`','What is sent for radios and checkboxes'],
+  ['Radios with the same `name`','Form one group: only one can be chosen. Checkboxes allow many.'],
+  ['`<button>` inside a form','Submits it by default (`type="submit"`); `type="button"` does not'],
+  ['`<button type="reset">`','Clears the form back to its starting values'],
+  ['`<br>`','Line break (empty tag, no closing tag)'],
+  ['`<form action="/register" method="post">`','`action` = where data is sent; `method` = `get` (data in the URL) or `post` (data in the request body; use for passwords)'],
+  ['`required`','Field must be filled. On a checkbox it must be ticked; on one radio of a group, choosing one becomes compulsory.'],
+  ['`minlength` / `maxlength`','Text length limits'],
+  ['`min` / `max`','Limits for numbers and dates'],
+  ['`pattern="[0-9]{10}"`','Regex the value must match'],
+  ['Empty, non-required field with `pattern`','Still passes. `pattern` and `minlength` are only checked when something is typed.'],
+  ['`<fieldset>` / `<legend>`','Groups related controls / the caption of the group (e.g. Gender)'],
+  ['`placeholder`','A hint inside the field, **not** a replacement for a `<label>`'],
+  ['Other useful attributes','`accept`, `checked`, `disabled`']]},
+ {h:'Input types',t:{h:['type','Accepts'],r:[
+  ['`text`','Any plain text'],['`email`','Only a valid email format'],['`password`','Hidden characters'],['`number`','Numbers only'],['`tel`','Phone number'],['`date`','Date picker'],
+  ['`file`','File upload; `accept=".pdf"` or `accept="application/pdf"` limits the type'],
+  ['`radio`','Pick one from a group'],['`checkbox`','Pick any number'],['`submit`','Submit button']]}},
+ {h:'Closing tags',r:[
+  ['Non-empty elements','Must be closed (`<h1>Welcome</h1>`). An unclosed tag is invalid; the browser guesses where it ends, and styles or layout can go wrong.'],
+  ['Empty (void) elements','No closing tag: `<br>`, `<img>`, `<input>`, `<meta>`, `<link>`, `<hr>`']]}
+]},
+{id:'css',name:'CSS: cascade, selectors, box model, display, position',short:'CSS',line:'green',intro:'Most CSS questions come down to four things: which rule wins, how big a box really is, how it is displayed, and where it is positioned.',g:[
+ {h:'Three ways to add CSS',r:[
+  ['Inline','`<p style="color: purple">`: applies to that one element'],
+  ['Internal','`<style> p { color: teal; } </style>` in the head'],
+  ['External','`<link rel="stylesheet" href="main.css">`: one file shared by many pages; edit it once, every page changes'],
+  ['Why not inline styles everywhere?','Hard to change (every copy must be edited), repeats code, makes HTML heavier, can’t be cached. Use a **class** in an **external stylesheet**.']]},
+ {h:'Which rule wins (the cascade)',r:[
+  ['`!important`','Beats everything else'],
+  ['Specificity order','Inline style (1,0,0,0) > `#id` (0,1,0,0) > `.class`, `[attr]`, `:hover` (0,0,1,0) > element `h1` (0,0,0,1)'],
+  ['Same specificity','The rule that comes **later** in the code wins'],
+  ['Internal vs external','No built-in rank; only their order on the page matters'],
+  ['Inline style vs external file change','The inline style wins; the change is ignored'],
+  ['`<style>` placed after the `<link>`','Overrides the external rule (same specificity, comes later)']]},
+ {h:'Selectors and combinators',r:[
+  ['`*`','Every element (universal)'],
+  ['`p`','All `<p>` elements'],
+  ['`.card`','Elements with `class="card"`'],
+  ['`#dashboard`','The element with `id="dashboard"`'],
+  ['`h1, h2`','Both (grouping)'],
+  ['`nav a`','**Descendant**: any `a` anywhere inside `nav`'],
+  ['`#box > div`','**Child**: only `div`s directly inside `#box`'],
+  ['`#w1 + div`','**Adjacent sibling**: the one `div` immediately after `#w1`'],
+  ['`#w1 ~ div`','**General sibling**: every `div` after `#w1` with the same parent'],
+  ['`a:hover`','Pseudo-class: while the mouse is over it. Not applied until the condition is true; no error at load.'],
+  ['Other pseudo-classes','`:focus`, `:active`, `:first-child`, `:nth-child(2)`']]},
+ {h:'Inheritance',r:[
+  ['Inherited (text) properties','`color`, `font-family`, `font-size`, `line-height` pass down to children. Set `font-family` once on a parent.'],
+  ['Not inherited (box) properties','`border`, `padding`, `margin`, `background`, `width`'],
+  ['Links (`a`)','Have their own default blue colour, so they need their own `color` rule']]},
+ {h:'The box model',n:['Layers from outside to inside: margin → border → padding → content.'],r:[
+  ['Margin','Outermost layer: transparent, shows the **parent’s** background'],
+  ['Border','A drawn line; gaps in dashed/dotted borders show the element’s **own** background'],
+  ['Padding','Inner space, filled with the element’s background'],
+  ['Content','The width/height you set (by default)'],
+  ['`background-color`','Paints content + padding + under the border. Never the margin.'],
+  ['`border: 1px solid gray;`','Width, style, colour. Styles: `solid`, `dashed`, `dotted`, `double`, `none`.'],
+  ['`padding` / `margin` with one value','All sides'],
+  ['`margin: 5px 15px`','Top/bottom 5px, left/right 15px'],
+  ['Four values','Top, right, bottom, left (clockwise)'],
+  ['Rendered width (content-box)','width + 2×padding + 2×border. Add 2×margin for total space. `width: 250px; padding: 15px; border: 5px; margin: 10px` → rendered 290px, total 310px.'],
+  ['Margin and width','Margin is never inside the width in either mode, but still takes room in the row.'],
+  ['`* { box-sizing: border-box; }`','Common reset so sizes match the design'],
+  ['`* { margin: 0; padding: 0; }`','Removes every browser default spacing: headings and paragraphs touch, lists lose their left indent. A later rule like `p { margin-bottom: 16px; }` adds back only what it names.'],
+  ['Margin collapsing','Two stacked block elements: bottom and top margins collapse into one, equal to the **larger** (40px and 25px → 40px gap, not 65px). Only vertical margins; not padding, horizontal margins or flex/grid items.']],t:{h:['Compare','content-box (default)','border-box'],r:[
+  ['`width` means','Content only','Content + padding + border'],
+  ['On-screen width','width + 2×padding + 2×border','Exactly the width you set'],
+  ['`width: 400px; padding: 20px; border: 4px`','400 + 40 + 8 = **448px**','**400px** (content shrinks to 352px)']]}},
+ {h:'display',t:{h:['Value','New line?','Width/height?','Vertical margin?'],r:[
+  ['`block` (`div`, `p`, `h1`, `li`)','Yes, full width','Yes','Yes'],
+  ['`inline` (`a`, `span`, `b`)','No','**No**','**No** (only left/right)'],
+  ['`inline-block`','No, sits side by side','Yes','Yes'],
+  ['`none`','Removed entirely','–','–']]},r:[
+  ['Boxes side by side with a width, no Flexbox/Grid','`display: inline-block`'],
+  ['Gap between `inline-block` elements','Comes from the spaces/newlines in the HTML']]},
+ {h:'Hiding things',t:{h:['Property','Visible?','Keeps its space?','Clickable?','In render tree?'],r:[
+  ['`display: none`','No','**No**, others move up','No','**No**'],
+  ['`visibility: hidden`','No','**Yes**','No','Yes'],
+  ['`opacity: 0`','No (transparent)','**Yes**','**Yes**','Yes']]}},
+ {h:'position',t:{h:['Value','In normal flow?','Positioned relative to'],r:[
+  ['`static` (default)','Yes','– (`top` / `left` ignored)'],
+  ['`relative`','**Yes**, keeps its space','Its own normal spot; also the **reference** for absolute children'],
+  ['`absolute`','**No**, taken out','Nearest ancestor with `position` other than static (else the page)'],
+  ['`fixed`','No','The browser window (stays when scrolling)'],
+  ['`sticky`','Yes, until a scroll point','Scroll container']]},r:[
+  ['Label-on-image pattern','Parent `position: relative;` child `position: absolute; bottom: 0; left: 0;`'],
+  ['`z-index`','Higher number sits on top where positioned elements overlap. Only works on positioned elements (or flex/grid items).'],
+  ['`.photo:hover { z-index: 10; }`','Brings that overlapping photo to the front only while hovered'],
+  ['`position: sticky; top: 0;`','Stays in flow until it reaches the top while scrolling, then sticks, only inside its parent. **Needs** an offset (`top` etc.).']]},
+ {h:'Text, links and boxes',r:[
+  ['`font-family`','`cursive`, `sans-serif`, `serif`, `monospace`, or `"Arial", sans-serif`'],
+  ['Font fallback stack','`font-family: "Inter", Arial, sans-serif;` uses the first font available on the device; end with a generic family'],
+  ['`font-size`','`30px`, `1.5rem`'],
+  ['`font-weight`','`bold` / `700`'],
+  ['`font-style`','`italic`'],
+  ['`text-align`','`left`, `center`, `right`, `justify`'],
+  ['`text-shadow: 2px 2px 5px gray`','x-offset, y-offset, blur, colour'],
+  ['`box-shadow: 0px 0px 10px 2px gray`','x-offset, y-offset, blur, **spread**, colour'],
+  ['`list-style: none`','Removes bullets from `ul` / `ol`'],
+  ['`text-decoration: none`','Removes a link’s underline (`underline` adds it)'],
+  ['`border-radius: 12px`','Rounds corners (`50%` on a square = circle)'],
+  ['`min-height: 150px; max-height: 250px;`','Box grows with content but stays between those heights (`min-width` / `max-width` the same)'],
+  ['`overflow`','`visible` (default, spills out), `hidden` (cut off), `scroll` (always scrollbars), `auto` (scrollbars only when needed)']]},
+ {h:'Units',t:{h:['Unit','Relative to','Follows user’s font setting?'],r:[
+  ['`px`','Fixed pixels','No'],
+  ['`rem`','Font size of the **root** `html` (default 16px)','**Yes**, if the root size isn’t fixed in px'],
+  ['`em`','Font size of the **parent** (compounds when nested)','Yes'],
+  ['`%`','Parent’s size','Yes for font sizes'],
+  ['`vw` / `vh`','1% of viewport width / height','No']]},r:[
+  ['`2rem` with `html { font-size: 16px }`','Always 32px, even inside a 24px parent (rem ignores the parent)'],
+  ['Unit for accessible text','`rem`: text grows when users raise their default font size. Fixed `px` does not.']]},
+ {h:'Transitions',p:'.btn { background: white; transition: background 0.4s ease-in-out; }\n.btn:hover { background: gold; }',r:[
+  ['`transition` syntax','`transition: <property> <duration> <timing-function> <delay>`'],
+  ['Where to put `transition`','On the **normal** state, so it animates both ways'],
+  ['Timing functions','`ease` (default), `linear`, `ease-in`, `ease-out`, `ease-in-out`'],
+  ['`transition: all 0.3s`','Animates every changing property']]}
+]},
+{id:'layout',name:'CSS layout: Flexbox, Grid, media queries, rendering',short:'Layout',line:'green',intro:'Flexbox lays items out along one line (row or column); Grid places items on rows **and** columns at once using numbered lines.',g:[
+ {h:'Flexbox (properties go on the container)',r:[
+  ['`display`','`flex`'],
+  ['`flex-direction`','`row` (default, side by side), `column` (stacked)'],
+  ['`flex-wrap`','`nowrap` (default, squeezes onto one line), `wrap` (moves to next line)'],
+  ['`justify-content` (main axis)','`flex-start`, `center`, `flex-end`, `space-between` (first and last touch the edges), `space-around`, `space-evenly`'],
+  ['`align-items` (cross axis)','`stretch` (default), `center`, `flex-start`, `flex-end`'],
+  ['`gap`','Space between items, e.g. `16px`'],
+  ['Items per row with wrap','Give each item a % width: about 23% → 4 per row, 32% → 3, 49% → 2, 100% → 1 (leave room for the gap)'],
+  ['Centre something both ways','`.hero { display: flex; justify-content: center; align-items: center; height: 300px; }`'],
+  ['First and last item at the edges','`.toolbar { display: flex; justify-content: space-between; }`'],
+  ['Tags that wrap onto new lines','`.tags { display: flex; flex-wrap: wrap; gap: 8px; }`']]},
+ {h:'Media queries',p:'/* base rule: one card per row */\n.card { width: 100%; }\n\n/* 700px and wider: two cards per row */\n@media (min-width: 700px) {\n  .card { width: 49%; }\n}\n\n/* 480px and narrower: stack the menu */\n@media (max-width: 480px) {\n  .menu { flex-direction: column; }\n}',r:[
+  ['Rules inside a media query','Apply only while the screen width matches. Put them **after** the normal rules so they win.'],
+  ['`min-width`','“This wide or wider”'],
+  ['`max-width`','“This narrow or narrower”']]},
+ {h:'Grid',p:'.dashboard {\n  display: grid;\n  /* 4 columns = 5 lines */\n  grid-template-columns: 1fr 2fr 1fr 1fr;\n  /* 3 rows = 4 lines */\n  grid-template-rows: 80px auto 60px;\n}\n/* covers columns 2–4 and rows 2–3 */\n.chart { grid-column: 2 / 5; grid-row: 2 / 4; }',r:[
+  ['`fr`','A fraction of the leftover space. `1fr` fills whatever remains.'],
+  ['`repeat(4, 1fr)`','= `1fr 1fr 1fr 1fr` (4 equal columns)'],
+  ['Grid lines','Numbered from 1. **n columns have n + 1 lines** (4 columns → 5 lines).'],
+  ['`grid-column: start / end`','The **end line is not included**. Columns covered = end − start.'],
+  ['`grid-column: 3 / 5`','Columns 3 and 4'],
+  ['`1 / 5` or `1 / -1` (4 columns)','All four columns'],
+  ['`grid-column: 3 / span 2`','Same as `3 / 5`'],
+  ['`grid-row`','Works the same way for rows'],
+  ['More items than defined cells','Grid adds **implicit rows** automatically; nothing is hidden. Their height is `auto` unless you set `grid-auto-rows`.'],
+  ['`gap`','Space between grid tracks'],
+  ['`grid-template-areas`','Names regions (not needed when using line numbers)']]},
+ {h:'How a browser renders a page',r:[
+  ['DOM','Step 1: HTML is parsed into the DOM (tree of elements).'],
+  ['CSSOM','Step 2: CSS is parsed into the CSSOM (tree of styles).'],
+  ['Render tree','Step 3: DOM + CSSOM, only what will be displayed. `display: none` (and `<head>` contents) are left out; `visibility: hidden` and `opacity: 0` stay in.'],
+  ['Layout (reflow)','Step 4: sizes and positions are calculated.'],
+  ['Paint and composite','Step 5: pixels are drawn on screen.']]}
+]},
+{id:'tailwind',name:'Tailwind CSS',short:'Tailwind',line:'green',intro:'Tailwind styles elements with small utility classes in the HTML instead of writing CSS. It is **mobile-first**: a class with no prefix applies at every width; a prefixed class applies from that breakpoint **upwards**.',g:[
+ {h:'What Tailwind is',r:[
+  ['Tailwind','A **utility-first CSS framework**: each class does one small job, and you build designs by combining them in the HTML.'],
+  ['Bootstrap, by contrast','Gives ready-made components (`btn`, `card`)'],
+  ['Setup (CDN)','`<script src="https://cdn.tailwindcss.com"><\/script>` inside `<head>`: quickest start, no Node.js or build step'],
+  ['Mobile-first','No prefix = every width; a prefix = from that breakpoint up']]},
+ {h:'Breakpoints',t:{h:['Prefix','Applies from','Typical device'],r:[
+  ['(none)','0px','All sizes, phone first'],['`sm:`','640px','Large phone'],['`md:`','768px','Tablet'],['`lg:`','1024px','Laptop'],['`xl:`','1280px','Desktop'],['`2xl:`','1536px','Large screen']]},r:[
+  ['`hidden md:block`','Hidden below 768px, block from 768px'],
+  ['`xl:hidden`','Visible below 1280px, hidden from 1280px'],
+  ['At an 1100px screen','`lg:` classes apply, `xl:` classes do not'],
+  ['`hover:shadow-lg`','Applies only while hovered (also `focus:`, `active:`)']]},
+ {h:'Spacing scale',n:['1 unit = 0.25rem = **4px**. Multiply the number by 4.'],r:[
+  ['`p-3`','padding 12px'],['`p-5`','padding 20px'],['`p-10`','padding 40px'],['`mt-1`','margin-top 4px'],['`mb-8`','margin-bottom 32px'],['`gap-4`','gap 16px'],
+  ['`px-3 py-1`','padding left/right 12px, top/bottom 4px'],['`mr-4`','margin-right 16px'],['`py-16`','padding top/bottom 64px']]},
+ {h:'Layout and spacing utilities',r:[
+  ['`p-2`, `px-6`, `py-3`','padding all sides / left+right / top+bottom'],
+  ['`m-2`, `mt-4`, `mb-1`','margin all / top / bottom'],
+  ['`gap-3`','gap between flex/grid items'],
+  ['`flex`, `grid`, `hidden`, `block`','display'],
+  ['`items-center`','`align-items: center`'],
+  ['`justify-between`','`justify-content: space-between`'],
+  ['`grid-cols-2`, `lg:grid-cols-4`','2 columns; 4 equal columns from lg'],
+  ['`relative`, `absolute`','position'],
+  ['`z-10`, `z-50`','z-index (higher on top)']]},
+ {h:'Type, colour and decoration utilities',r:[
+  ['`text-lg`, `text-2xl`','font size (sm, base, lg, xl, 2xl, 3xl…)'],
+  ['`text-sm`, `text-base`, `text-xl`','14px, 16px, 20px font size'],
+  ['`font-bold`','`font-weight: 700`'],
+  ['`text-center`','`text-align: center`'],
+  ['`text-red-500`, `text-slate-800`','text colour + shade (50 lightest → 900/950 darkest)'],
+  ['`text-white`','white text'],
+  ['`bg-white`, `bg-slate-100`, `bg-yellow-200`','background colour'],
+  ['`border`','1px solid border'],
+  ['`rounded` / `rounded-md` / `rounded-lg`','radius 4px / 6px / 8px'],
+  ['`rounded-full`','pill / circle'],
+  ['`shadow-md`, `shadow-lg`','box shadow, bigger = deeper'],
+  ['`hover:underline`','underline only while hovered'],
+  ['`hover:bg-green-600`','darker background while hovered']]},
+ {h:'How conflicting classes resolve',r:[
+  ['`p-6 py-2`','A side-specific class beats the all-sides one: 24px left/right and **8px** top/bottom'],
+  ['`text-base sm:text-xl lg:text-2xl` at 800px','The **largest prefix that matches** wins: `sm:` → `text-xl`'],
+  ['`grid-cols-2 sm:grid-cols-3 xl:grid-cols-5` at 1000px','**3** columns (sm applies; xl starts at 1280px)'],
+  ['`padding: 4px 12px` + underline on hover + bigger text from 1024px','`px-3 py-1 hover:underline lg:text-xl`'],
+  ['Responsive gallery pattern','Container `grid grid-cols-2 lg:grid-cols-4 gap-4`; each tile `bg-white rounded-xl p-3 shadow hover:shadow-xl`']]}
+]},
+{id:'traps',name:'Common traps to check before the exam',short:'Traps',line:'ink',intro:'The mistakes the paper is built to catch. Cover the right side and say the answer, then tick it.',g:[
+ {h:'Linux traps',r:[
+  ['`usermod -G` without `-a`','Wipes the user’s other groups. Always `-aG`.'],
+  ['`groups` doesn’t show a new group','Old session. `getent group <name>` reads the real database.'],
+  ['`rmdir` vs `rm -r`','`rmdir` only removes **empty** folders; `rm -r` removes everything.'],
+  ['`>` vs `>>`','`>` overwrites, `>>` appends.'],
+  ['`mv a.txt b.txt` when b.txt exists','Replaces `b.txt` with no warning.'],
+  ['Copying a folder with `cp`','Needs `-r`.'],
+  ['`chown user:group file`','Changes owner and group together and leaves permissions alone.'],
+  ['Permission digits','r 4, w 2, x 1, in the order owner, group, others.'],
+  ['`chown` on a folder','Changes only the folder unless you add `-R`.'],
+  ['`userdel` vs `userdel -r`','`userdel` keeps the home folder; `userdel -r` removes it.'],
+  ['`touch order list.txt` without quotes','Makes **two** files.'],
+  ['macOS and Linux','macOS is UNIX-based but does not use the Linux kernel.'],
+  ['Files, RAM and shutdown','Files survive on storage; RAM is wiped. A full RAM causes swapping and a busy disk.']]},
+ {h:'Git traps',r:[
+  ['Pushing a feature branch','Never changes main; a reviewed Pull Request does.'],
+  ['Fast-forward vs diverged','Fast-forward = no merge commit; diverged branches = merge commit with two parents.'],
+  ['Conflict markers: `HEAD` side','The branch you are on.'],
+  ['Git with no network','Keeps working; only push/pull/clone need the remote.'],
+  ['`git fetch` vs `git pull`','`fetch` looks without changing your branch; `pull` merges straight in.'],
+  ['A fork and its original','A fork never syncs itself; use Sync fork or fetch from `upstream`.'],
+  ['`git commit` and teammates','Local only; nobody sees it until `git push`.'],
+  ['Edits made after `git add`','Not in the commit until you `git add` again.'],
+  ['Rebase and SHA IDs','Rebase creates new commits with new SHA IDs.']]},
+ {h:'HTML and CSS traps',r:[
+  ['Later rule vs specificity','Later rule wins only when specificity is equal; inline beats both `<style>` and external files.'],
+  ['Default `box-sizing`','`content-box`, so padding and border are **added** to the width.'],
+  ['Margin and border gaps','Margin is transparent; border gaps show the element’s own background.'],
+  ['Inline elements (`a`, `span`)','Ignore width, height and top/bottom margin until made `block` or `inline-block`.'],
+  ['`display: none` vs `visibility: hidden`','`display: none` frees the space; `visibility: hidden` keeps it.'],
+  ['`position: absolute` is placed against…','The nearest **positioned** ancestor; give the parent `position: relative`.'],
+  ['`grid-column: a / b`','Covers b − a columns (end line excluded); extra items create new rows, they do not disappear.'],
+  ['`position: sticky` without `top`','Does nothing; it needs `top` (or another offset).'],
+  ['`overflow: hidden` vs the default','`hidden` cuts off extra content; the default `visible` lets it spill out.'],
+  ['Vertical margins','Collapse to the larger value; they don’t add up.'],
+  ['`rem`, `em`, `px`','`rem` follows the root font size; `em` follows the parent; `px` ignores the user’s font setting.'],
+  ['`<title>`, `colspan`, `rowspan`','`<title>` goes in `<head>`; colspan = across, rowspan = down, covered cells are left out.'],
+  ['Radio buttons as one group','Only when they share the same `name`.'],
+  ['No viewport meta tag','Mobile media queries don’t behave as expected.'],
+  ['Empty optional field with `pattern`','Still submits.'],
+  ['`target="_blank"`','Opens a new tab.'],
+  ['Stylesheet path','Must match the real folder and file name (`assets/main.css`, not just `main.css`).']]},
+ {h:'Tailwind traps',r:[
+  ['What a Tailwind prefix means','“From this width up”: `xl:` does not apply on an 1100px screen.']]}
+]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+const plain=s=>String(s).replace(/[`*]/g,'').toLowerCase();
+const key=(t,gi,r)=>t.id+'|'+gi+'|'+r[0];
+
+const cards=[];
+T.forEach(t=>t.g.forEach((g,gi)=>{
+  (g.r||[]).forEach(r=>cards.push({k:key(t,gi,r),t,g,f:r[0],b:r[1],pair:1}));
+  if(g.t)g.t.r.forEach(r=>{for(let j=1;j<r.length;j++)if(r[j]!=='–')cards.push({k:key(t,gi,r),t,g,f:r[0],sub:g.t.h[j],b:r[j]})});
+}));
+const TK=new Map(T.map(t=>[t,[...new Set(cards.filter(c=>c.t===t).map(c=>c.k))]]));
+const allKeys=[...new Set(cards.map(c=>c.k))];
+
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('wep-done')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('wep-done',JSON.stringify([...done]))}catch(e){}};
+const prog=t=>{const ks=TK.get(t);return[ks.filter(k=>done.has(k)).length,ks.length]};
+
+let cur='';
+const main=$('#main'),q=$('#q'),mapEl=$('#map');
+
+/* ---------- route map ---------- */
+const drawMap=()=>{
+  const W=mapEl.clientWidth;if(!W)return;
+  const per=W>=640?4:2,mx=per===4?Math.max(64,W*.07):60,d=24,R=W-14,Lx=14,rh=128,y0=40;
+  const xs=i=>mx+i*(W-2*mx)/(per-1);
+  const pos=T.map((t,i)=>{const r=Math.floor(i/per),c=i%per;return{x:r%2?xs(per-1-c):xs(c),y:y0+r*rh,r}});
+  let segs=`<path d="M${Lx} ${pos[0].y}H${pos[0].x}" style="stroke:${L[T[0].line]}"/>`;
+  for(let i=0;i<T.length-1;i++){
+    const a=pos[i],b=pos[i+1];let p;
+    if(a.r===b.r)p=`M${a.x} ${a.y}H${b.x}`;
+    else{const right=a.r%2===0,X=right?R:Lx,s=right?1:-1;p=`M${a.x} ${a.y}H${X-s*d}L${X} ${a.y+d}V${b.y-d}L${X-s*d} ${b.y}H${b.x}`}
+    segs+=`<path d="${p}" style="stroke:${L[T[i+1].line]}"/>`;
+  }
+  const H=pos[pos.length-1].y+72,C=2*Math.PI*17;
+  const st=T.map((t,i)=>{const{x,y}=pos[i],[dn,n]=prog(t),f=n?dn/n:0;
+    return `<a href="#${t.id}" class="st${cur===t.id?' on':''}" style="--c:${L[t.line]}"><title>${esc(t.name)}: ${dn} of ${n} revised</title><circle cx="${x}" cy="${y}" r="17" class="ring"/><circle cx="${x}" cy="${y}" r="17" class="arc" style="stroke:${L[t.line]}" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/><circle cx="${x}" cy="${y}" r="8" class="dot"/><text x="${x}" y="${y+42}" class="nm">${esc(t.short)}</text><text x="${x}" y="${y+61}" class="pg">${dn}/${n}</text></a>`}).join('');
+  mapEl.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Route through ${T.length} topics with your progress"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${segs}</g>${st}</svg>`;
+};
+const mapRO=new ResizeObserver(drawMap);mapRO.observe(mapEl);
+
+/* ---------- topics ---------- */
+const tick=k=>`<input type="checkbox" class="tk" data-k="${esc(k)}" aria-label="Mark as revised"${done.has(k)?' checked':''}>`;
+const hit=(q,...s)=>!q||s.some(x=>plain(x).includes(q));
+const groupHTML=(t,g,gi,q)=>{
+  const gm=hit(q,g.h),qq=gm?'':q;
+  const rows=(g.r||[]).filter(r=>hit(qq,r[0],r[1]));
+  const trs=g.t?g.t.r.filter(r=>hit(qq,...r)):[];
+  const notes=(g.n||[]).filter(n=>hit(qq,n));
+  const pre=g.p&&hit(qq,g.p)?g.p:'';
+  if(q&&!gm&&!rows.length&&!trs.length&&!notes.length&&!pre)return '';
+  return `<section class="grp"><h3>${fmt(g.h)}</h3>`+
+   (notes.length?`<ul class="notes">${notes.map(n=>`<li>${fmt(n)}</li>`).join('')}</ul>`:'')+
+   (pre?`<div class="codebox"><button class="copy" type="button">Copy</button><pre>${esc(pre)}</pre></div>`:'')+
+   (rows.length?`<div class="rows">${rows.map(r=>{const k=key(t,gi,r);return `<div class="row${done.has(k)?' ok':''}">${tick(k)}<div class="term">${fmt(r[0])}</div><div class="def">${fmt(r[1])}</div></div>`}).join('')}</div>`:'')+
+   (trs.length?`<div class="scroll"><table class="stack"><thead><tr>${g.t.h.map(h=>`<th>${fmt(h)}</th>`).join('')}<th>Revised</th></tr></thead><tbody>${trs.map(r=>{const k=key(t,gi,r);return `<tr class="${done.has(k)?'ok':''}">${r.map(c=>`<td>${fmt(c)}</td>`).join('')}<td>${tick(k)}</td></tr>`}).join('')}</tbody></table></div>`:'')+
+   `</section>`;
+};
+const topicHTML=(t,q)=>{
+  const body=t.g.map((g,gi)=>groupHTML(t,g,gi,q)).join('');
+  if(q&&!body)return '';
+  const[d,n]=prog(t);
+  return `<article class="topic" style="--c:${L[t.line]}"><div class="th"><span class="chip">${esc(LN[t.line])}</span><h2>${esc(t.name)}</h2><p>${fmt(t.intro)}</p><div class="tp" data-t="${t.id}"><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><span class="tc">${d} of ${n} revised</span><a class="btn" href="#practice-${t.id}">Flashcards for ${esc(t.short)}</a></div></div><div class="grps">${body}</div></article>`;
+};
+
+/* ---------- flashcards ---------- */
+let deck=[],ix=0,shown=false,right=0,pt='all',pNew=false,pRev=false;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const buildDeck=()=>{deck=shuffle(cards.filter(c=>(pt==='all'||c.t.id===pt)&&(!pNew||!done.has(c.k))));ix=0;shown=false;right=0};
+const practiceHTML=()=>`<div class="prac"><div class="pc">
+  <label>Topic <select id="p-topic"><option value="all">All topics</option>${T.map(t=>`<option value="${t.id}"${pt===t.id?' selected':''}>${esc(t.short)}</option>`).join('')}</select></label>
+  <label><input type="checkbox" id="p-new"${pNew?' checked':''}> Only items I haven’t ticked</label>
+  <label><input type="checkbox" id="p-rev"${pRev?' checked':''}> Show the meaning, ask for the command</label>
+</div><div id="card"></div><p class="hint">Keyboard: Space or Enter shows the answer, 1 = again, 2 = got it. “Got it” ticks the item everywhere on the site.</p></div>`;
+const drawCard=()=>{
+  const el=$('#card');if(!el)return;
+  if(!deck.length){el.innerHTML=`<div class="card"><h3>Nothing left to practise here</h3><p>Every item in this set is ticked. Untick “Only items I haven’t ticked” to go again.</p></div>`;return}
+  if(ix>=deck.length){el.innerHTML=`<div class="card"><div class="q">Round done</div><p>You marked ${right} card${right===1?'':'s'} as got it. Cards you sent back came round again until you knew them.</p><div class="acts"><button id="p-restart" class="btn pri" type="button">New round</button><a class="btn" href="#traps">Review the traps</a></div></div>`;$('#p-restart').focus({preventScroll:true});return}
+  const c=deck[ix],rv=pRev&&c.pair,front=rv?c.b:c.f,back=rv?c.f:c.b;
+  el.innerHTML=`<div class="card" style="--c:${L[c.t.line]}"><div class="meta"><span class="chip">${esc(c.t.short)}</span><span>${fmt(c.g.h)}</span><span class="n">${ix+1} / ${deck.length}</span></div><div class="q">${fmt(front)}${c.sub?`<div class="sub">${fmt(c.sub)}?</div>`:''}</div>`+
+   (shown?`<div class="a">${fmt(back)}</div><div class="acts"><button id="p-again" class="btn" type="button">Again</button><button id="p-got" class="btn pri" type="button">Got it</button></div>`:`<div class="acts"><button id="p-show" class="btn pri" type="button">Show answer</button></div>`)+`</div>`;
+  $(shown?'#p-got':'#p-show').focus({preventScroll:true});
+};
+const next=()=>{ix++;shown=false;drawCard();stats()};
+const got=()=>{done.add(deck[ix].k);save();right++;next()};
+const again=()=>{deck.push(deck[ix]);next()};
+
+/* ---------- labs ---------- */
+const labsHTML=()=>`<div class="labs"><p>Small working models of the questions the paper likes to ask. Change the values and watch the answer.</p>
+<section class="lab" id="lab-chmod"><h3>Permission calculator</h3><p>Tick boxes or type a number to see the letters, the <code>ls -l</code> line and the command.</p>
+ <div class="perm"><span></span><b>r (4)</b><b>w (2)</b><b>x (1)</b>
+ ${[['u','Owner (u)'],['g','Group (g)'],['o','Others (o)']].map(([w,l])=>`<span>${l}</span>${['r','w','x'].map(p=>`<input type="checkbox" id="c-${w}${p}" aria-label="${l} ${p}">`).join('')}`).join('')}</div>
+ <div class="f"><label for="c-num">Number<input id="c-num" inputmode="numeric" maxlength="3" value="750" autocomplete="off"></label><label for="c-type">Type<select id="c-type"><option value="-">file</option><option value="d">directory</option></select></label></div>
+ <div class="out"><span class="big2" id="c-big"></span><code id="c-ls"></code><code id="c-cmd"></code></div>
+ <h4>umask</h4><div class="f"><label for="c-mask">umask value<input id="c-mask" value="022" maxlength="4" autocomplete="off"></label></div><p id="c-mres"></p></section>
+<section class="lab" id="lab-box"><h3>Box model calculator</h3><p>How wide is the box really, and how much room does it take?</p>
+ <div class="f"><label for="b-w">width<input id="b-w" type="number" value="400"></label><label for="b-p">padding<input id="b-p" type="number" value="20"></label><label for="b-b">border<input id="b-b" type="number" value="4"></label><label for="b-m">margin<input id="b-m" type="number" value="10"></label><label for="b-s">box-sizing<select id="b-s"><option>content-box</option><option>border-box</option></select></label></div>
+ <div class="kv"><div><span>Rendered width</span><strong id="b-r"></strong></div><div><span>Total space</span><strong id="b-t"></strong></div><div><span>Content width</span><strong id="b-c"></strong></div></div>
+ <p id="b-f" class="small"></p>
+ <div class="bm"><i id="bv-m"></i><div class="bb"><div class="bp"><i id="bv-p"></i><div class="bc" id="bv-c"></div></div></div></div>
+ <p class="small">Dashed outline = margin (transparent), black frame = border, pale green = padding, solid green = content.</p></section>
+<section class="lab" id="lab-grid"><h3>Grid line counter</h3><p>A 3 × 3 grid. Red numbers are the grid lines; the end line is not included.</p>
+ <div class="f"><label for="g-col">grid-column<input id="g-col" value="1 / 3" autocomplete="off"></label><label for="g-row">grid-row<input id="g-row" value="2 / 4" autocomplete="off"></label></div>
+ <div class="gv" id="g-vis"></div><p id="g-out"></p></section>
+<section class="lab" id="lab-tw"><h3>Tailwind breakpoint tester</h3><p>Drag the screen width. Black classes apply, struck ones lose to a bigger prefix, dashed ones are not active yet.</p>
+ <div class="f"><label for="t-w">Screen width: <span id="t-wv"></span><input id="t-w" type="range" min="320" max="1600" step="10" value="1000"></label></div>
+ <div class="pills" id="t-bp"></div>
+ <div class="f"><label for="t-cls">Classes<input id="t-cls" value="grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 text-base sm:text-xl lg:text-2xl hidden md:block p-6 py-2 hover:shadow-xl" autocomplete="off"></label></div>
+ <div class="pills" id="t-toks"></div><ul class="res" id="t-res"></ul>
+ <h4>Spacing scale</h4><div class="f"><label for="t-n">Number after the dash (p-?, m-?, gap-?)<input id="t-n" type="number" value="6" step="0.5"></label></div><p id="t-sp"></p></section>
+<section class="lab" id="lab-spec"><h3>Specificity duel</h3><p>Two selectors aim at the same element. Which rule wins?</p>
+ <div class="f"><label for="s-a">Selector A<input id="s-a" value="#nav a" autocomplete="off"></label><label for="s-b">Selector B<input id="s-b" value=".menu a:hover" autocomplete="off"></label></div>
+ <div class="kv"><div><span>A (inline, id, class, element)</span><strong id="s-av"></strong></div><div><span>B</span><strong id="s-bv"></strong></div></div>
+ <p id="s-out"></p><p class="small">An inline style scores 1,0,0,0 and beats both; <code>!important</code> beats everything.</p></section>
+</div>`;
+
+const WS=['u','g','o'],PS=[['r',4],['w',2],['x',1]];
+const lt=d=>(d&4?'r':'-')+(d&2?'w':'-')+(d&1?'x':'-');
+const chmodU=src=>{
+  const num=$('#c-num');
+  if(src===num){if(!/^[0-7]{3}$/.test(num.value))return;[...num.value].forEach((d,i)=>PS.forEach(([l,v])=>{$(`#c-${WS[i]}${l}`).checked=!!(+d&v)}))}
+  const ds=WS.map(w=>PS.reduce((s,[l,v])=>s+($(`#c-${w}${l}`).checked?v:0),0));
+  const n=ds.join('');if(src!==num)num.value=n;
+  const ty=$('#c-type').value,name=ty==='d'?'project':'file.sh';
+  $('#c-big').textContent=`${n} = ${ds.map(lt).join(' ')}`;
+  $('#c-ls').textContent=`${ty}${ds.map(lt).join('')} 1 owner group 512 Dec 10 ${name}`;
+  $('#c-cmd').textContent=`chmod ${n} ${name}   or   chmod u=${lt(ds[0]).replace(/-/g,'')},g=${lt(ds[1]).replace(/-/g,'')},o=${lt(ds[2]).replace(/-/g,'')} ${name}`;
+  const m=$('#c-mask').value.trim();
+  if(!/^[0-7]{3,4}$/.test(m)){$('#c-mres').textContent='Type a umask such as 022 or 077.';return}
+  const mm=parseInt(m,8),o=x=>x.toString(8).padStart(3,'0'),f=0o666&~mm,dd=0o777&~mm,lts=x=>[...o(x)].map(c=>lt(+c)).join('');
+  $('#c-mres').textContent=`New files: 666 − ${m.slice(-3)} = ${o(f)} (${lts(f)}). New folders: 777 − ${m.slice(-3)} = ${o(dd)} (${lts(dd)}).`;
+};
+const boxU=()=>{
+  const v=id=>Math.max(0,+$(id).value||0),w=v('#b-w'),p=v('#b-p'),b=v('#b-b'),m=v('#b-m'),bb=$('#b-s').value==='border-box';
+  const r=bb?w:w+2*p+2*b,c=bb?Math.max(0,w-2*p-2*b):w,t=r+2*m;
+  $('#b-r').textContent=r+'px';$('#b-t').textContent=t+'px';$('#b-c').textContent=c+'px';
+  $('#b-f').textContent=bb?`border-box: rendered = the width you set = ${w}px. Content shrinks to ${w} − 2×${p} − 2×${b} = ${c}px. Add 2×${m} margin: ${t}px of space.`:`content-box: ${w} + 2×${p} + 2×${b} = ${r}px rendered. Add 2×${m} margin: ${t}px of space in the row.`;
+  $('#bv-m').textContent=`margin ${m}px`;$('#bv-p').textContent=`padding ${p}px · border ${b}px`;$('#bv-c').textContent=`content ${c}px`;
+};
+const parseLine=(v,n)=>{
+  const m=v.replace(/\s/g,'').split('/');if(m.length>2)return null;
+  const s=+m[0];if(!m[0]||!Number.isInteger(s)||s===0)return null;
+  const start=s<0?n+2+s:s;let end;
+  if(m[1]===undefined)end=start+1;
+  else if(/^span\d+$/.test(m[1]))end=start+(+m[1].slice(4));
+  else{const e=+m[1];if(!m[1]||!Number.isInteger(e)||e===0)return null;end=e<0?n+2+e:e}
+  return start>=1&&end>start&&end<=12?[start,end]:null;
+};
+const gridU=()=>{
+  const c=parseLine($('#g-col').value,3),r=parseLine($('#g-row').value,3),out=$('#g-out'),gv=$('#g-vis');
+  if(!c||!r){out.textContent='Write it as start / end, e.g. 1 / 3, 1 / -1 or 2 / span 2. Lines start at 1.';gv.innerHTML='';return}
+  const nc=Math.max(3,c[1]-1),nr=Math.max(3,r[1]-1);let h='';
+  for(let y=1;y<=nr;y++)for(let x=1;x<=nc;x++)h+=`<div class="gc${x>3||y>3?' imp':''}" style="grid-column:${x};grid-row:${y}"></div>`;
+  h+=`<div class="gi" style="grid-column:${c[0]}/${c[1]};grid-row:${r[0]}/${r[1]}">.box</div>`;
+  const xs=Array.from({length:nc+1},(_,i)=>`<span style="left:${i/nc*100}%">${i+1}</span>`).join('');
+  const ys=Array.from({length:nr+1},(_,i)=>`<span style="top:${i*52}px">${i+1}</span>`).join('');
+  gv.innerHTML=`<div class="lx">${xs}</div><div class="ly">${ys}</div><div class="gg" style="grid-template-columns:repeat(${nc},minmax(0,1fr));grid-template-rows:repeat(${nr},52px)">${h}</div>`;
+  const cc=c[1]-c[0],rr=r[1]-r[0];
+  out.textContent=`Columns: lines ${c[0]} to ${c[1]} → ${c[1]} − ${c[0]} = ${cc} column${cc>1?'s':''}. Rows: lines ${r[0]} to ${r[1]} → ${rr} row${rr>1?'s':''}.`+(nc>3||nr>3?' It runs past the 3 × 3 template, so the grid adds implicit tracks (dashed); nothing is hidden.':'');
+};
+const BP=[['',0],['sm',640],['md',768],['lg',1024],['xl',1280],['2xl',1536]],BPM=Object.fromEntries(BP);
+const DISP=new Set(['hidden','block','flex','grid','inline','inline-block','inline-flex','inline-grid','contents']);
+const gk=u=>DISP.has(u)?'display':/^text-(xs|sm|base|lg|\d?xl)$/.test(u)?'font size':/^text-(left|center|right|justify)$/.test(u)?'text align':u.startsWith('text-')?'text colour':u.startsWith('bg-')?'background':u.includes('-')?u.replace(/-[^-]+$/,''):u;
+const twU=()=>{
+  const w=+$('#t-w').value,dev=w>=1536?'large screen':w>=1280?'desktop':w>=1024?'laptop':w>=768?'tablet':w>=640?'large phone':'phone';
+  $('#t-wv').textContent=`${w}px (${dev})`;
+  $('#t-bp').innerHTML=BP.slice(1).map(([p,v])=>`<span class="pill ${w>=v?'win':'off'}">${p}: from ${v}px</span>`).join('');
+  const toks=$('#t-cls').value.trim().split(/\s+/).filter(Boolean).map(tok=>{const parts=tok.split(':'),u=parts.pop(),bp=parts.find(p=>Object.hasOwn(BPM,p))||'',st=parts.filter(p=>!Object.hasOwn(BPM,p)).join(':');return{tok,bp,key:gk(u)+(st?` (only on ${st})`:''),on:w>=BPM[bp]}});
+  const win={};toks.forEach(t=>{if(t.on&&(!win[t.key]||BPM[t.bp]>=BPM[win[t.key].bp]))win[t.key]=t});
+  $('#t-toks').innerHTML=toks.map(t=>`<span class="pill ${win[t.key]===t?'win':t.on?'lose':'off'}">${esc(t.tok)}</span>`).join('');
+  const ks=Object.keys(win);
+  $('#t-res').innerHTML=ks.length?ks.map(k=>`<li>${esc(k)}: <code>${esc(win[k].tok)}</code></li>`).join(''):'<li>No class applies at this width.</li>';
+  const n=+$('#t-n').value;
+  $('#t-sp').textContent=$('#t-n').value!==''&&Number.isFinite(n)?`p-${n} = ${n} × 4px = ${n*4}px = ${n/4}rem`:'';
+};
+const spec=s=>{let x=s.trim(),a=0,b=0,c=0;const take=(re,f)=>{x=x.replace(re,()=>{f();return ' '})};
+  take(/::[\w-]+/g,()=>c++);take(/\[[^\]]*\]/g,()=>b++);take(/#[\w-]+/g,()=>a++);take(/\.[\w-]+/g,()=>b++);take(/:[\w-]+(\([^)]*\))?/g,()=>b++);
+  (x.match(/[a-zA-Z][\w-]*/g)||[]).forEach(()=>c++);return[a,b,c]};
+const spU=()=>{
+  const a=spec($('#s-a').value),b=spec($('#s-b').value),f=x=>`0,${x.join(',')}`;
+  $('#s-av').textContent=f(a);$('#s-bv').textContent=f(b);
+  const cmp=a[0]-b[0]||a[1]-b[1]||a[2]-b[2];
+  $('#s-out').textContent=cmp>0?'Selector A wins: it has higher specificity, wherever it sits in the file.':cmp<0?'Selector B wins: it has higher specificity, wherever it sits in the file.':'A tie: the rule that comes later in the code wins.';
+};
+const updLabs=src=>{if(!$('#lab-chmod'))return;chmodU(src);boxU();gridU();twU();spU()};
+
+/* ---------- page ---------- */
+const stats=()=>{
+  const n=allKeys.length,d=allKeys.filter(k=>done.has(k)).length;
+  $('#pct').textContent=Math.round(d/n*100)+'%';$('#cnt').textContent=`${d} of ${n} items revised`;$('#pbar').style.width=d/n*100+'%';
+  document.querySelectorAll('.tp[data-t]').forEach(el=>{const t=T.find(x=>x.id===el.dataset.t),[a,b]=prog(t);el.querySelector('i').style.width=a/b*100+'%';el.querySelector('.tc').textContent=`${a} of ${b} revised`});
+  drawMap();
+};
+const route=()=>decodeURIComponent(location.hash.slice(1));
+const render=()=>{
+  const v=route(),s=q.value.trim().toLowerCase();
+  cur=s?'':v;
+  document.querySelectorAll('#nav a').forEach(a=>{const h=a.getAttribute('href').slice(1);a.classList.toggle('on',!s&&(h===(v||'all')||(h==='practice'&&v.startsWith('practice'))||(h==='all'&&!T.some(t=>t.id===v)&&!v.startsWith('practice')&&v!=='labs')))});
+  if(s){const h=T.map(t=>topicHTML(t,s)).join('');main.innerHTML=h||`<p class="empty">Nothing matches “${esc(q.value)}”. Try a shorter word, like <code>chmod</code> or <code>flex</code>.</p>`}
+  else if(v.startsWith('practice')){pt=v.slice(9);if(!T.some(t=>t.id===pt))pt='all';main.innerHTML=practiceHTML();buildDeck();drawCard()}
+  else if(v==='labs'){main.innerHTML=labsHTML();updLabs($("#c-num"))}
+  else{const t=T.find(t=>t.id===v);main.innerHTML=t?topicHTML(t,''):T.map(t=>topicHTML(t,'')).join('')}
+  drawMap();
+};
+
+window.addEventListener('hashchange',()=>{q.value='';render();main.scrollIntoView({block:'start'})});
+document.addEventListener('input',e=>{if(e.target===q)render();else if(e.target.closest('.lab'))updLabs(e.target)});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.matches('.tk')){const k=el.dataset.k;el.checked?done.add(k):done.delete(k);save();document.querySelectorAll('.tk').forEach(x=>{if(x.dataset.k===k){x.checked=el.checked;x.closest('.row,tr').classList.toggle('ok',el.checked)}});stats()}
+  else if(el.id==='p-topic')location.hash=el.value==='all'?'practice':'practice-'+el.value;
+  else if(el.id==='p-new'||el.id==='p-rev'){pNew=$('#p-new').checked;pRev=$('#p-rev').checked;buildDeck();drawCard()}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='p-show'){shown=true;drawCard()}
+  else if(b.id==='p-got')got();
+  else if(b.id==='p-again')again();
+  else if(b.id==='p-restart'){buildDeck();drawCard()}
+  else if(b.classList.contains('copy')){const txt=b.nextElementSibling.textContent;try{navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy blocked'})}catch(_){b.textContent='Copy blocked'}setTimeout(()=>{b.textContent='Copy'},1600)}
+  else if(b.id==='reset'){if(b.dataset.arm){done.clear();save();delete b.dataset.arm;b.textContent='Reset my ticks';render();stats()}else{b.dataset.arm='1';b.textContent='Click again to clear every tick'}}
+});
+document.addEventListener('keydown',e=>{
+  if(!route().startsWith('practice')||q.value.trim()||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.target.matches('input,select,textarea'))return;
+  if(e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+  if(ix>=deck.length||!deck.length)return;
+  if(!shown&&(e.key===' '||e.key==='Enter')){e.preventDefault();shown=true;drawCard()}
+  else if(shown&&(e.key==='1'||e.key==='ArrowLeft'))again();
+  else if(shown&&(e.key==='2'||e.key==='ArrowRight'))got();
+});
+
+render();stats();
+}
+</script>
+</body>
+</html>
